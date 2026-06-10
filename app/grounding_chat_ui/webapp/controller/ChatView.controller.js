@@ -9,7 +9,17 @@ sap.ui.define([
         onInit() {
             this._oTimeFormat = DateFormat.getTimeInstance({ pattern: "HH:mm" });
             
+            var oRouter = this.getOwnerComponent().getRouter();
+            oRouter.getRoute("RouteChat").attachPatternMatched(this._onRouteMatched, this);
+        },
+
+        _onRouteMatched: function () {
             var oChatModel = this.getView().getModel("chat");
+            
+            if (!oChatModel) {
+                return;
+            }
+
             oChatModel.setProperty("/messages", []);
             oChatModel.setProperty("/inputValue", "");
             oChatModel.setProperty("/busy", false);
@@ -124,9 +134,18 @@ sap.ui.define([
         _renderMessages: function () {
             var that = this;
             var oChatModel = this.getView().getModel("chat");
+            
+            if (!oChatModel) {
+                return;
+            }
+            
             var aMessages = oChatModel.getProperty("/messages");
             var bBusy = oChatModel.getProperty("/busy");
             var oMessageList = this.byId("messageList");
+
+            if (!oMessageList) {
+                return;
+            }
 
             oMessageList.destroyItems();
 

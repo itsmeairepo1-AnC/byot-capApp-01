@@ -2,8 +2,11 @@
   "destinations": [
     {
       "name": "python-api",
-      "url": "http://localhost:8000",
+      "url": "<your-python-api-url>",
+      "Authentication": "NoAuthentication",
+       
       "forwardAuthToken": false
     }
   ]
 }
+
